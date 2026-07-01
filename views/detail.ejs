@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title, metaDescription: item ? item.title : 'Detalle del servicio' }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', {}) %>
+
+<div class="detail-section">
+  <main class="container detail">
+
+    <% if (categories && categories.length) { %>
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <% categories.forEach(function(cat) { %><span><%= cat %></span><% }) %>
+      </nav>
+    <% } %>
+
+    <div class="detail__grid">
+      <div class="detail__image">
+        <img src="<%= item.picture %>" alt="<%= item.title %>">
+      </div>
+
+      <div>
+        <div class="detail__sku">Código · <%= item.id %></div>
+        <h1><%= item.title %></h1>
+        <div class="detail__meta">
+          <span class="badge"><%= item.condition === 'new' ? 'Disponible' : 'Agotado' %></span>
+          <% if (item.free_shipping) { %><span class="badge badge--shipping">Combo</span><% } %>
+          <% if (item.sold_quantity != null) { %><span class="badge"><%= item.sold_quantity %> realizados</span><% } %>
+        </div>
+
+        <div class="quote-slip">
+          <div class="quote-slip__label">Precio</div>
+          <div class="quote-slip__price">
+            $<%= item.price.amount.toLocaleString('es-CO') %><% if (item.price.decimals) { %><sup>.<%= String(item.price.decimals).padStart(2,'0') %></sup><% } %> <%= item.price.currency %>
+          </div>
+          <a class="btn btn--primary" href="/reservar?servicio=<%= item.id %>">
+            Agendar este servicio
+          </a>
+          <a class="btn btn--ghost" href="/items?search=<%= encodeURIComponent(item.title.split(' ').slice(0,2).join(' ')) %>">
+            Ver servicios similares
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <% if (item.descripcion) { %>
+      <div class="detail__description">
+        <h2>Descripción del servicio</h2>
+        <p><%= item.descripcion %></p>
+      </div>
+    <% } %>
+
+  </main>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

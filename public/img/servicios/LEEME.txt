@@ -1,0 +1,35 @@
+Las 20 imagenes de los servicios ya estan puestas aqui, con el nombre
+exacto que espera src/db/schema.sql. No falta nada por hacer.
+
+CORTES
+  corte-clasico.jpg
+  fade-bajo.jpg
+  fade-medio.jpg
+  fade-alto.jpg
+  skin-fade.jpg
+  undercut.jpg
+  pompadour.jpg
+  texturizado.jpg
+  corte-infantil.jpg
+
+BARBA
+  afeitado-clasico.jpg
+  perfilado-barba.jpg
+  arreglo-barba-tijera.jpg
+
+COLOR
+  color-mechas.jpg
+  cobertura-canas.jpg
+  color-barba.jpg
+
+COMBOS
+  corte-barba.jpg
+  combo-ejecutivo.jpg
+  combo-fade-barba-cejas.jpg
+  combo-padre-hijo.jpg
+
+CUIDADO FACIAL
+  perfilado-cejas.jpg
+
+Si en el futuro agregas un servicio nuevo en schema.sql, solo pon la
+foto aqui con el mismo nombre que uses en la columna "picture".

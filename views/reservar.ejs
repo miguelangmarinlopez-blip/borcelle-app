@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title, metaDescription: 'Agenda tu cita en Barberia Borcelle: elige servicio, sede y horario.' }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', {}) %>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="page-hero__eyebrow">Agenda tu visita</div>
+    <h1>Reservar <strong>cita</strong></h1>
+    <p>Elige el dia, la hora y el servicio que prefieras. Confirmamos tu reserva en menos de una hora.</p>
+  </div>
+</header>
+
+<div class="reservar-section">
+  <main class="container reservar__grid">
+
+    <div class="reservar-card">
+      <% if (sent) { %>
+        <div class="reservar-success">
+          <div class="reservar-success__icon">&#10003;</div>
+          <h2>¡Listo! Tu solicitud fue enviada</h2>
+          <p>Te contactaremos al correo o telefono indicado para confirmar la disponibilidad de tu cita.</p>
+          <a class="btn btn--primary" href="/reservar" style="width:auto; padding:13px 32px;">Agendar otra cita</a>
+        </div>
+      <% } else { %>
+        <div class="reservar-card__label">Formulario de reserva</div>
+        <h2>Confirma tus datos</h2>
+        <p class="reservar-card__hint">Todos los campos marcados con * son obligatorios. Te contactaremos para confirmar disponibilidad.</p>
+
+        <% if (errorMsg) { %>
+          <div class="form-error"><%= errorMsg %></div>
+        <% } %>
+
+        <form class="reservar-form" action="/reservar" method="POST">
+          <div class="form-field">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" value="<%= values.nombre || '' %>" required>
+          </div>
+
+          <div class="form-field">
+            <label for="correo">Correo *</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" value="<%= values.correo || '' %>" required>
+          </div>
+
+          <div class="form-field">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" value="<%= values.telefono || '' %>" required>
+          </div>
+
+          <div class="form-field">
+            <label for="sede">Sede *</label>
+            <select id="sede" name="sede" required>
+              <option value="" disabled <%= !values.sede ? 'selected' : '' %>>Selecciona una sede...</option>
+              <% sedes.forEach(function(s) { %>
+                <option value="<%= s %>" <%= values.sede === s ? 'selected' : '' %>><%= s %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="servicio">Servicio *</label>
+            <select id="servicio" name="servicio" required>
+              <option value="" disabled <%= !preselect && !values.servicio ? 'selected' : '' %>>Selecciona un servicio...</option>
+              <% services.forEach(function(s) { %>
+                <option value="<%= s.id %>" <%= (values.servicio === s.id || (!values.servicio && preselect === s.id)) ? 'selected' : '' %>><%= s.category %> — <%= s.title %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fecha">Fecha *</label>
+              <input type="date" id="fecha" name="fecha" value="<%= values.fecha || '' %>" required>
+            </div>
+            <div class="form-field">
+              <label for="hora">Hora preferida</label>
+              <input type="time" id="hora" name="hora" value="<%= values.hora || '' %>">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="comentarios">Comentarios</label>
+            <textarea id="comentarios" name="comentarios" rows="3" placeholder="Alguna preferencia o detalle adicional (opcional)"><%= values.comentarios || '' %></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Confirmar reserva</button>
+        </form>
+      <% } %>
+    </div>
+
+    <aside class="reservar-side">
+      <div class="reservar-side__brand">
+        <div class="reservar-side__icons">
+          <span>&#9986;</span><span>&#128394;</span><span>&#128104;</span>
+        </div>
+        <h3>BORCELLE</h3>
+        <p>Barbería Premium · Est. 2026</p>
+      </div>
+
+      <div class="reservar-side__how">
+        <div class="reservar-side__label">¿Cómo funciona?</div>
+        <ol>
+          <li><strong>01</strong> Completa el formulario con tus datos y preferencias.</li>
+          <li><strong>02</strong> Te enviamos confirmación a tu correo en menos de una hora.</li>
+          <li><strong>03</strong> Llega 5 minutos antes de tu cita. ¡Eso es todo!</li>
+        </ol>
+      </div>
+    </aside>
+
+  </main>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

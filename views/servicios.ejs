@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title, metaDescription: 'Todos los servicios y precios de Barberia Borcelle, agrupados por categoria.' }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', {}) %>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="page-hero__eyebrow">Catálogo completo</div>
+    <h1>Servicios <strong>&amp; precios</strong></h1>
+    <p>Todo lo que ofrecemos, agrupado por categoría. Si ya sabes que buscas, usa la caja de búsqueda de arriba; si no, explora aquí.</p>
+  </div>
+</header>
+
+<div class="results-section">
+  <main class="container servicios-catalogo">
+
+    <% if (groups && groups.length) { %>
+      <% groups.forEach(function(group) { %>
+        <section class="servicios-group">
+          <div class="servicios-group__header">
+            <h2><%= group.name %></h2>
+            <span class="servicios-group__count"><%= group.items.length %> servicio<%= group.items.length === 1 ? '' : 's' %></span>
+          </div>
+
+          <div class="results">
+            <% group.items.forEach(function(item) { %>
+              <a class="result-card" href="/items/<%= item.id %>">
+                <div class="result-card__thumb">
+                  <img src="<%= item.picture %>" alt="<%= item.title %>" loading="lazy">
+                </div>
+                <div class="result-card__body">
+                  <p class="result-card__title"><%= item.title %></p>
+                  <div class="result-card__price">
+                    $<%= item.price.amount.toLocaleString('es-CO') %><% if (item.price.decimals) { %><sup>.<%= String(item.price.decimals).padStart(2,'0') %></sup><% } %>
+                  </div>
+                  <div class="result-card__meta">
+                    <span class="badge"><%= item.condition === 'new' ? 'Disponible' : 'Agotado' %></span>
+                    <% if (item.free_shipping) { %><span class="badge badge--shipping">Combo</span><% } %>
+                  </div>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        </section>
+      <% }) %>
+    <% } else { %>
+      <div class="state-card">
+        <h2>Sin servicios disponibles</h2>
+        <p>Todavia no hay servicios cargados en la base de datos.</p>
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+      </div>
+    <% } %>
+
+  </main>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title, metaDescription: 'Busca los servicios de la barberia Borcelle: cortes, barba, color y mas.' }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', {}) %>
+
+<main class="hero">
+  <div class="container hero__inner">
+    <div class="hero__eyebrow">Barbería Premium · Est. 2026</div>
+    <h1>Encuentra tu <strong>servicio</strong>, agenda tu turno</h1>
+    <div class="gold-rule"></div>
+    <p>Busca entre nuestros servicios de corte, barba, color y cuidado facial, y reserva tu turno en segundos.</p>
+
+    <form class="searchbar" action="/items" method="GET" role="search">
+      <input
+        type="text"
+        name="search"
+        placeholder="Nunca dejes de buscar"
+        aria-label="Buscar servicios"
+        autofocus
+        required
+      >
+      <button type="submit" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="chips">
+      <a class="chip" href="/items?search=corte">Corte</a>
+      <a class="chip" href="/items?search=barba">Barba</a>
+      <a class="chip" href="/items?search=color">Color</a>
+      <a class="chip" href="/items?search=facial">Facial</a>
+    </div>
+
+    <a class="hero__catalog-link" href="/servicios">
+      Ver todos los servicios y precios
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

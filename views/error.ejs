@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title: title || 'Algo salio mal' }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', {}) %>
+
+<div class="state-section">
+  <main class="container">
+    <div class="state-card">
+      <h2><%= title || 'Algo salió mal' %></h2>
+      <p><%= message || 'Ocurrió un error inesperado.' %></p>
+      <a class="btn btn--primary" href="/">Volver al buscador</a>
+    </div>
+  </main>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

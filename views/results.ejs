@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<%- include('partials/head', { title, metaDescription: `Resultados para "${query}" en Borcelle` }) %>
+</head>
+<body>
+
+<%- include('partials/navbar', { query }) %>
+
+<div class="results-section">
+  <main class="container">
+
+    <% if (categories && categories.length) { %>
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <% categories.forEach(function(cat) { %><span><%= cat %></span><% }) %>
+      </nav>
+    <% } %>
+
+    <% if (items && items.length) { %>
+      <p class="results__count"><%= items.length %> resultado<%= items.length === 1 ? '' : 's' %> para "<%= query %>"</p>
+
+      <div class="results">
+        <% items.forEach(function(item) { %>
+          <a class="result-card" href="/items/<%= item.id %>">
+            <div class="result-card__thumb">
+              <img src="<%= item.picture %>" alt="<%= item.title %>" loading="lazy">
+            </div>
+            <div class="result-card__body">
+              <p class="result-card__title"><%= item.title %></p>
+              <div class="result-card__price">
+                $<%= item.price.amount.toLocaleString('es-CO') %><% if (item.price.decimals) { %><sup>.<%= String(item.price.decimals).padStart(2,'0') %></sup><% } %>
+              </div>
+              <div class="result-card__meta">
+                <span class="badge"><%= item.condition === 'new' ? 'Disponible' : 'Agotado' %></span>
+                <% if (item.free_shipping) { %><span class="badge badge--shipping">Combo</span><% } %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+
+      <p class="results__see-all">
+        ¿No encontraste lo que buscabas?
+        <a href="/servicios">Ver el catálogo completo de servicios</a>
+      </p>
+
+    <% } else { %>
+      <div class="state-card">
+        <h2>Sin resultados</h2>
+        <p>No encontramos servicios para "<%= query %>". Proba con otro termino de busqueda o mira el catálogo completo.</p>
+        <a class="btn btn--primary" href="/servicios">Ver catálogo completo</a>
+      </div>
+    <% } %>
+
+  </main>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

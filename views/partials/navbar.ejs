@@ -1,0 +1,48 @@
+<div class="topbar">
+  <div class="topbar__inner">
+    <a href="/" class="brand">
+      <img src="/img/Logo_v2.png" alt="Borcelle">
+    </a>
+
+    <nav class="topbar__nav">
+      <a href="/" class="topbar__navlink<%= typeof query === 'undefined' && typeof item === 'undefined' ? ' topbar__navlink--active' : '' %>">Inicio</a>
+      <a href="/servicios" class="topbar__navlink">Servicios &amp; Precios</a>
+      <a href="/reservar" class="topbar__navlink">Reservar Cita</a>
+
+      <div class="topbar__dropdown">
+        <button type="button" class="topbar__dropdown-toggle">
+          Nuestras Sedes
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="topbar__dropdown-menu">
+          <div class="topbar__dropdown-header">Elige tu sede</div>
+          <a class="topbar__dropdown-item" href="/reservar">El Poblado — Medellín</a>
+          <a class="topbar__dropdown-item" href="/reservar">Laureles — Medellín</a>
+          <a class="topbar__dropdown-item" href="/reservar">Centro — Itagüí</a>
+          <hr class="topbar__dropdown-divider">
+          <div class="topbar__dropdown-header">Elige tu barbero</div>
+          <a class="topbar__dropdown-item" href="/reservar">Miguel — Master Barber</a>
+          <a class="topbar__dropdown-item" href="/reservar">Diego — Classic Cuts</a>
+          <a class="topbar__dropdown-item" href="/reservar">Sebastián — Fade Specialist</a>
+        </div>
+      </div>
+    </nav>
+
+    <form class="searchbar" action="/items" method="GET" role="search">
+      <input
+        type="text"
+        name="search"
+        placeholder="Nunca dejes de buscar"
+        value="<%= typeof query !== 'undefined' ? query : '' %>"
+        aria-label="Buscar servicios"
+        required
+      >
+      <button type="submit" aria-label="Buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>

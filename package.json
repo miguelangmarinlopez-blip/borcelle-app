@@ -1,0 +1,25 @@
+{
+  "name": "borcelle",
+  "version": "1.0.0",
+  "description": "Practica SENA (Ficha 3483972) - Buscador de servicios de la barberia Borcelle (caja de busqueda, resultados, detalle, reserva de cita) con backend Node + Express y MySQL, siguiendo la estructura de la guia SEMI-PRACTICA-FRONTEND.",
+  "main": "server.js",
+  "author": "Miguel Angel Marin Lopez, Sebastian Muñoz Zapata, Juan Camilo Valencia Sanchez",
+  "license": "ISC",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:init": "node src/db/init.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "mysql2": "^3.11.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
